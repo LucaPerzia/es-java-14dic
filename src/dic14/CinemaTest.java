@@ -29,6 +29,7 @@ public class CinemaTest {
 
 	        } else {
 	            System.out.println("Numero di spettatori non valido!");
-	        } input.close();
+	        } 
+	        input.close();
 	    }
 }

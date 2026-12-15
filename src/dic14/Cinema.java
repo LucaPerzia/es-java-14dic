@@ -4,16 +4,21 @@ public class Cinema {
 	
 	private int[][] posti; //= new int[3][100];
 
-    private int[] contatori = new int[3];
+    private int[] contatori; //= new int[3];
 
     private int numeroSpettatori;
-
+    
     public Cinema(int numeroSpettatori) {
+        setNumeroSpettatori(numeroSpettatori);
+    }
+
+    public void setNumeroSpettatori(int numeroSpettatori) {
         this.numeroSpettatori = numeroSpettatori;
         posti = new int[3][];
         posti[0] = new int[(numeroSpettatori + 2) / 3];
         posti[1] = new int[(numeroSpettatori + 1) / 3];
         posti[2] = new int[numeroSpettatori / 3];
+        contatori = new int[3];
     }
     
     // SETTER
@@ -40,7 +45,7 @@ public class Cinema {
     
     public void assegnaBiglietti() {
 
-        for (int numeroBiglietto = 1; numeroBiglietto <= numeroSpettatori; numeroBiglietto++) {
+        for(int numeroBiglietto = 1; numeroBiglietto <= getNumeroSpettatori(); numeroBiglietto++) {
 
             int zona = (numeroBiglietto - 1) % 3;
 
